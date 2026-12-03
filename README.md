@@ -2,6 +2,10 @@
   <img src="assets/banner.png" alt="Claude, out loud. Your answers, spoken in the voice you pick." width="100%">
 </p>
 
+<p align="center">
+  <b>English</b> · <a href="README.id.md">Bahasa Indonesia</a>
+</p>
+
 # talking-claude-mod
 
 Claude Code finishes a task, and you hear about it. This mod reads each answer out loud with [Fish Audio](https://fish.audio) voices, so you can look away from the screen while it works.
