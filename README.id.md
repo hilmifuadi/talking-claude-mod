@@ -40,7 +40,7 @@ git clone https://github.com/hilmifuadi/talking-claude-mod "$HOME\.claude\skills
 2. Di halaman developer, bikin API key baru.
 3. Langsung copy, terus simpen sendiri. jangan dibagi-bagi
 
-abis itu jalanin ini di PowerShell lu sendiri, `key-kamu` diganti key yg tadi. Key-nya jangan di-paste ke chat ya
+abis itu jalanin ini di PowerShell lu sendiri, `key-kamu` diganti key yg tadi. Key-nya jangan di-paste ke chat ya. baru pertama pakai PowerShell? intip [FAQ](#faq)
 
 ```powershell
 [Environment]::SetEnvironmentVariable('FISH_API_KEY', 'key-kamu', 'User')
@@ -122,6 +122,50 @@ Pembacaan:
 
 Abis itu validasi dan tes mod-nya, cek docs Fish Audio terbaru buat nama model gratisnya, terus kasih tau gw cara masang key-nya.
 ```
+
+</details>
+
+## FAQ
+
+<details>
+<summary><b>Gimana cara dapet API key Fish Audio?</b></summary>
+
+1. Buka [fish.audio](https://fish.audio/app/developers/get-started/), daftar atau login.
+2. Masuk ke halaman developer, bikin API key baru.
+3. Langsung copy. anggep aja kaya password, jangan dibagi
+
+</details>
+
+<details>
+<summary><b>Gw awam banget. Jalanin perintah PowerShell itu gimana?</b></summary>
+
+1. Pencet tombol Windows, ketik `powershell`, terus buka **Windows PowerShell**.
+
+<img src="assets/powershell-search.png" alt="Pencarian Windows dengan Windows PowerShell di urutan teratas" width="480">
+
+2. Copy baris ini, terus paste di jendelanya (tinggal klik kanan):
+
+```powershell
+[Environment]::SetEnvironmentVariable('FISH_API_KEY', 'key-kamu', 'User')
+```
+
+3. Ganti `key-kamu` pakai API key lu. Tanda kutipnya jangan ikut kehapus.
+
+<img src="assets/powershell-set-key.png" alt="Perintah di PowerShell, API key ditaruh di antara tanda kutip" width="100%">
+
+4. Pencet **Enter**. Kalau ga muncul apa-apa berarti berhasil, tutup aja jendelanya.
+
+key-nya kesimpen di akun Windows lu, jadi cukup sekali. abis restart juga masih ada
+
+</details>
+
+<details>
+<summary><b>Udah diikutin semua tapi tetep ga bunyi</b></summary>
+
+- Udah ketik `/talk` belum? suaranya mati sampai lu nyalain.
+- Jalanin `/reload-plugins` atau buka sesi baru.
+- Cek speaker lu ga lagi di-mute.
+- Cari pesan yg depannya `talk:`, di situ ketulis salahnya di mana.
 
 </details>
 

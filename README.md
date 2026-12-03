@@ -38,7 +38,7 @@ git clone https://github.com/hilmifuadi/talking-claude-mod "$HOME\.claude\skills
 2. On the developer page, create a new API key.
 3. Copy it right away and keep it private.
 
-Then run this in your own PowerShell, with your key in place of `your-key`. Never paste the key into a chat.
+Then run this in your own PowerShell, with your key in place of `your-key`. Never paste the key into a chat. New to PowerShell? See the [FAQ](#faq).
 
 ```powershell
 [Environment]::SetEnvironmentVariable('FISH_API_KEY', 'your-key', 'User')
@@ -120,6 +120,50 @@ Reading:
 
 Then validate and test the mod, check the current Fish Audio docs for the free model name, and tell me how to set the key.
 ```
+
+</details>
+
+## FAQ
+
+<details>
+<summary><b>How do I get a Fish Audio API key?</b></summary>
+
+1. Open [fish.audio](https://fish.audio/app/developers/get-started/) and sign up or log in.
+2. Go to the developer page and create a new API key.
+3. Copy it right away. Treat it like a password.
+
+</details>
+
+<details>
+<summary><b>I'm not a tech person. How do I run that PowerShell command?</b></summary>
+
+1. Press the Windows key, type `powershell`, and open **Windows PowerShell**.
+
+<img src="assets/powershell-search.png" alt="Windows search showing Windows PowerShell as the best match" width="480">
+
+2. Copy this line and paste it into the window (right-click pastes):
+
+```powershell
+[Environment]::SetEnvironmentVariable('FISH_API_KEY', 'your-key', 'User')
+```
+
+3. Replace `your-key` with your API key. Keep the quotes around it.
+
+<img src="assets/powershell-set-key.png" alt="The command in PowerShell, with the API key placed between the quotes" width="100%">
+
+4. Press **Enter**. No message means it worked. Close the window.
+
+The key is saved to your Windows account, so you only do this once. It survives restarts.
+
+</details>
+
+<details>
+<summary><b>I did all that and there is still no sound.</b></summary>
+
+- Did you type `/talk`? The voice is off until you do.
+- Run `/reload-plugins` or start a new session.
+- Check that your speakers are not muted.
+- Look for a message starting with `talk:`. It says what went wrong.
 
 </details>
 
