@@ -18,7 +18,7 @@ nah mod ini bikin jawaban Claude dibacain pakai suara dari [Fish Audio](https://
 /talk off                  diem
 ```
 
-**Baru bisa di Windows.** Dites di Claude Code 2.1 versi desktop app.
+jalan di Windows. **Mac sama Linux baru ditambahin dan belum dites di mesin beneran**, jadi kalau nyoba terus error, [kabarin di sini](https://github.com/hilmifuadi/talking-claude-mod/issues). Yg Windows dites di Claude Code 2.1 versi desktop app.
 
 ## Cara pasang
 
@@ -34,6 +34,12 @@ atau clone langsung ke folder skills (ini yg kepake juga di desktop app):
 git clone https://github.com/hilmifuadi/talking-claude-mod "$HOME\.claude\skills\talking-claude-mod"
 ```
 
+kalau di Mac atau Linux:
+
+```bash
+git clone https://github.com/hilmifuadi/talking-claude-mod ~/.claude/skills/talking-claude-mod
+```
+
 **2. Ambil API key Fish Audio.**
 
 1. [Daftar atau login](https://fish.audio/app/developers/get-started/) di Fish Audio. Buat mulai ga perlu kartu kredit.
@@ -45,6 +51,20 @@ abis itu jalanin ini di PowerShell lu sendiri, `key-kamu` diganti key yg tadi. K
 ```powershell
 [Environment]::SetEnvironmentVariable('FISH_API_KEY', 'key-kamu', 'User')
 ```
+
+**Di Mac atau Linux** ga pakai PowerShell. key-nya disimpen di file setting:
+
+```bash
+mkdir -p ~/.config/talk
+cat > ~/.config/talk/env <<'END'
+FISH_API_KEY='key-kamu'
+# optional presets
+TALK_VOICES='id-default,id-preset-1,id-preset-2'
+END
+chmod 600 ~/.config/talk/env
+```
+
+Mac muter suaranya pakai `afplay`. di Linux pasang dulu `mpv`, `ffmpeg`, atau `mpg123`. Dua-duanya butuh `bash` sama `curl`
 
 **3. Reload** pakai `/reload-plugins` atau buka sesi baru, terus ketik `/talk`. udah gitu doang
 
@@ -70,6 +90,8 @@ pilih suara di [fish.audio](https://fish.audio), copy ID-nya, jejerin pakai koma
 [Environment]::SetEnvironmentVariable('TALK_VOICES', 'id-default,id-preset-1,id-preset-2', 'User')
 ```
 
+di Mac dan Linux, `TALK_VOICES` diisi di `~/.config/talk/env`
+
 kalau ga diisi, `/talk` pakai suara bawaan Fish Audio
 
 ## Kalau jawabannya panjang
@@ -93,7 +115,8 @@ yg ini baca dulu sebelum dinyalain
 
 ## Kekurangannya
 
-- Windows doang, soalnya muter suaranya lewat PowerShell dan `winmm`.
+- Suara di Mac dan Linux belum pernah dites di mesin beneran.
+- Di Windows ada jeda sebentar sebelum ngomong, buat bangunin speaker biar kata pertamanya ga kepotong.
 - Dua jawaban yg datengnya mepet bisa saling tumpuk suaranya.
 - Ga ada key ya ga ada suara. Kalau error, munculnya toast yg depannya `talk:`.
 

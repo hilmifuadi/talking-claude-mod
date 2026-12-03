@@ -55,10 +55,26 @@ try {
     -OutFile $file
 
   Add-Type -Name Mci -Namespace Win -MemberDefinition '[DllImport("winmm.dll", CharSet = CharSet.Unicode)] public static extern int mciSendString(string c, System.Text.StringBuilder r, int n, IntPtr h);'
-  foreach ($c in "open `"$file`" type mpegvideo alias a", 'play a wait', 'close a') {
-    $code = [Win.Mci]::mciSendString($c, $null, 0, [IntPtr]::Zero)
+  function Send-Mci($command) {
+    $code = [Win.Mci]::mciSendString($command, $null, 0, [IntPtr]::Zero)
     if ($code -ne 0) { throw "could not play audio (MCI $code)" }
   }
+
+  # A sleeping speaker or headset swallows the first word, so wake it with near silence.
+  # shortcut: fixed 700 ms, make it a setting if some device needs longer
+  $samples = 5600
+  $wav = New-Object IO.MemoryStream
+  $w = New-Object IO.BinaryWriter($wav)
+  $w.Write([char[]]'RIFF'); $w.Write([int](36 + $samples * 2)); $w.Write([char[]]'WAVEfmt ')
+  $w.Write([int]16); $w.Write([int16]1); $w.Write([int16]1); $w.Write([int]8000); $w.Write([int]16000)
+  $w.Write([int16]2); $w.Write([int16]16); $w.Write([char[]]'data'); $w.Write([int]($samples * 2))
+  for ($i = 0; $i -lt $samples; $i++) { $w.Write([int16]($i % 2)) }
+  $wav.Position = 0
+
+  Send-Mci "open `"$file`" type mpegvideo alias a"
+  (New-Object Media.SoundPlayer $wav).PlaySync()
+  Send-Mci 'play a wait'
+  Send-Mci 'close a'
 } catch {
   [Console]::Error.WriteLine($_.Exception.Message)
   exit 1

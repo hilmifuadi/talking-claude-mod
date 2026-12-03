@@ -16,7 +16,7 @@ Claude Code finishes a task, and you hear about it. This mod reads each answer o
 /talk off                  silence
 ```
 
-**Windows only.** Tested with Claude Code 2.1 in the desktop app.
+Works on Windows. **macOS and Linux support is new and not yet tested on a real machine**, so [reports are welcome](https://github.com/hilmifuadi/talking-claude-mod/issues). Tested on Windows with Claude Code 2.1 in the desktop app.
 
 ## Install
 
@@ -32,6 +32,12 @@ Or clone it straight into your skills folder (also covers the desktop app):
 git clone https://github.com/hilmifuadi/talking-claude-mod "$HOME\.claude\skills\talking-claude-mod"
 ```
 
+On macOS or Linux:
+
+```bash
+git clone https://github.com/hilmifuadi/talking-claude-mod ~/.claude/skills/talking-claude-mod
+```
+
 **2. Get a Fish Audio API key.**
 
 1. [Sign up or log in](https://fish.audio/app/developers/get-started/) to Fish Audio. No credit card needed to start.
@@ -43,6 +49,20 @@ Then run this in your own PowerShell, with your key in place of `your-key`. Neve
 ```powershell
 [Environment]::SetEnvironmentVariable('FISH_API_KEY', 'your-key', 'User')
 ```
+
+**On macOS or Linux**, skip PowerShell and save the key in a settings file instead:
+
+```bash
+mkdir -p ~/.config/talk
+cat > ~/.config/talk/env <<'END'
+FISH_API_KEY='your-key'
+# optional presets
+TALK_VOICES='default-id,preset-1-id,preset-2-id'
+END
+chmod 600 ~/.config/talk/env
+```
+
+Playback uses `afplay` on macOS. On Linux, install `mpv`, `ffmpeg` or `mpg123`. Both need `bash` and `curl`.
 
 **3. Reload** with `/reload-plugins` or start a new session, then type `/talk`.
 
@@ -68,6 +88,8 @@ Pick voices on [fish.audio](https://fish.audio), copy their IDs, and list them c
 [Environment]::SetEnvironmentVariable('TALK_VOICES', 'default-id,preset-1-id,preset-2-id', 'User')
 ```
 
+On macOS and Linux, set `TALK_VOICES` in `~/.config/talk/env`.
+
 Without this, `/talk` uses Fish Audio's default voice.
 
 ## Long answers
@@ -91,7 +113,8 @@ Read this before you switch it on.
 
 ## Known limits
 
-- Windows only: playback goes through PowerShell and `winmm`.
+- macOS and Linux playback has not been tested on a real machine.
+- On Windows, a short pause comes before each answer. It wakes sleeping speakers so the first word is not cut off.
 - Two answers in quick succession can talk over each other.
 - No key, no sound: errors show as a toast starting with `talk:`.
 
