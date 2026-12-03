@@ -34,7 +34,13 @@ atau clone langsung ke folder skills (ini yg kepake juga di desktop app):
 git clone https://github.com/hilmifuadi/talking-claude-mod "$HOME\.claude\skills\talking-claude-mod"
 ```
 
-**2. Masukin API key Fish Audio.** [Bikin dulu di sini](https://fish.audio/app/developers/get-started/), terus jalanin ini di PowerShell lu sendiri. Key-nya jangan di-paste ke chat ya
+**2. Ambil API key Fish Audio.**
+
+1. [Daftar atau login](https://fish.audio/app/developers/get-started/) di Fish Audio. Buat mulai ga perlu kartu kredit.
+2. Di halaman developer, bikin API key baru.
+3. Langsung copy, terus simpen sendiri. jangan dibagi-bagi
+
+abis itu jalanin ini di PowerShell lu sendiri, `key-kamu` diganti key yg tadi. Key-nya jangan di-paste ke chat ya
 
 ```powershell
 [Environment]::SetEnvironmentVariable('FISH_API_KEY', 'key-kamu', 'User')
