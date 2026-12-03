@@ -34,6 +34,7 @@ elif command -v mpg123 >/dev/null; then player=(mpg123 -q)
 else echo 'no audio player found, install mpv, ffmpeg or mpg123' >&2; exit 1
 fi
 
-curl -fsS --max-time 90 -H @"$dir/auth" -H "model: ${FISH_MODEL:-s3-pro-free}" \
+# shortcut: retries every failure once, a bad key included; curl cannot filter by status
+curl -fsS --max-time 50 --retry 1 --retry-delay 1 --retry-all-errors -H @"$dir/auth" -H "model: ${FISH_MODEL:-s3-pro-free}" \
   -H 'Content-Type: application/json' --data-binary @- -o "$dir/talk.mp3" https://api.fish.audio/v1/tts
 "${player[@]}" "$dir/talk.mp3"

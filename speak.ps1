@@ -49,10 +49,20 @@ try {
   $headers.model = Get-Setting 'FISH_MODEL'
   if (-not $headers.model) { $headers.model = 's3-pro-free' }
 
-  Invoke-WebRequest -UseBasicParsing -Method Post -Uri 'https://api.fish.audio/v1/tts' `
-    -Headers $headers -ContentType 'application/json' `
-    -Body ([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json $body))) `
-    -OutFile $file
+  # one retry for a dropped connection or a busy server; a 4xx would only fail again
+  foreach ($attempt in 1, 2) {
+    try {
+      Invoke-WebRequest -UseBasicParsing -Method Post -Uri 'https://api.fish.audio/v1/tts' `
+        -Headers $headers -ContentType 'application/json' `
+        -Body ([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json $body))) `
+        -TimeoutSec 50 -OutFile $file
+      break
+    } catch {
+      $status = [int]$_.Exception.Response.StatusCode
+      if ($attempt -eq 2 -or ($status -ge 400 -and $status -lt 500 -and $status -ne 429)) { throw }
+      Start-Sleep -Seconds 1
+    }
+  }
 
   Add-Type -Name Mci -Namespace Win -MemberDefinition '[DllImport("winmm.dll", CharSet = CharSet.Unicode)] public static extern int mciSendString(string c, System.Text.StringBuilder r, int n, IntPtr h);'
   function Send-Mci($command) {
