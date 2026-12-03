@@ -1,0 +1,8 @@
+{
+  "name": "talking-claude-mod",
+  "owner": { "name": "hilmifuadi" },
+  "description": "Claude Code, out loud.",
+  "plugins": [
+    { "name": "talking-claude-mod", "source": "./", "description": "Claude Code reads its answers out loud." }
+  ]
+}

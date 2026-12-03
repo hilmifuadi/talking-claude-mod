@@ -1,0 +1,8 @@
+{
+  "name": "talking-claude-mod",
+  "version": "1.0.0",
+  "description": "Claude Code reads its answers out loud with Fish Audio voices. /talk to switch it on.",
+  "author": { "name": "hilmifuadi" },
+  "repository": "https://github.com/hilmifuadi/talking-claude-mod",
+  "license": "MIT"
+}
