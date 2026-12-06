@@ -107,12 +107,11 @@ export const register: Register = on => {
     return { text: `Voice on: ${label}${style ? `, style: ${style}` : ''}. Answers are sent to Fish Audio.` }
   })
 
-  // the rule is in the system prompt only while the voice is on
-  on('prompt.compose', async ($, e, next) => {
-    const composed = await next(e)
-    if ((await $.store.get('on')) !== true) return composed
-    return { sections: [...composed.sections, { id: 'talking-claude-mod:rule', text: RULE, scope: 'session' as const }] }
-  })
+  // The system prompt is cached for the whole session, so a rule added there would only
+  // apply after /talk in a new session. Riding along with each message works at once.
+  on('prompt.submit', async ($, e, next) =>
+    (await $.store.get('on')) === true ? next({ ...e, context: [...(e.context ?? []), RULE] }) : next(e),
+  )
 
   on('turn.complete', async ($, e, next) => {
     const text = speakable(e.answer)
